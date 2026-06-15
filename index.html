@@ -461,6 +461,35 @@
     flex-shrink: 0;
     padding: 0;
     line-height: 1;
+    position: relative;
+    overflow: visible;
+  }
+
+  @keyframes dot-pop {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.4); }
+    55%  { transform: scale(0.9); }
+    80%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes dot-ring {
+    0%   { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  .set-dot.exploding {
+    animation: dot-pop 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+  }
+
+  .set-dot.exploding::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    animation: dot-ring 0.42s ease-out forwards;
+    pointer-events: none;
   }
 
   .set-dot:hover:not(.done) {
@@ -988,6 +1017,8 @@
     const dot = dots[setIdx];
     if (dot.classList.contains('done')) return;
     dot.classList.add('done');
+    dot.classList.add('exploding');
+    setTimeout(function() { dot.classList.remove('exploding'); }, 450);
     const allDone = Array.from(dots).every(function(d) { return d.classList.contains('done'); });
     if (allDone) {
       stopTimer();
